@@ -13,5 +13,9 @@ namespace DAL.Models
         public string MuscleGroup { get; set; } = string.Empty;
 
         public string Description { get; set; } = string.Empty;
+
+        // M:N: ista vježba može biti u više treninga, a trening može imati više vježbi.
+        // WorkoutExercise povezuje vježbu i trening te čuva serije, ponavljanja i redoslijed.
+        public ICollection<WorkoutExercise> WorkoutExercises { get; set; } = new List<WorkoutExercise>();
     }
 }
