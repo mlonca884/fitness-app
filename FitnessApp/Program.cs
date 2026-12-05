@@ -1,11 +1,15 @@
+using DAL.Models;
 using DAL.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddSingleton<IExerciseRepository, InMemoryExerciseRepository>();
+builder.Services.AddDbContext<ExerciseManagerContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConn")));
+builder.Services.AddScoped<IExerciseRepository, EfExerciseRepository>();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
