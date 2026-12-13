@@ -12,5 +12,11 @@ namespace DAL.Models
 
         [Required]
         public string Content { get; set; } = string.Empty;
+
+        public int ExerciseId { get; set; }
+
+        // Navigacijsko svojstvo
+        public Exercise Exercise { get; set; } = null;
+
     }
 }

@@ -22,6 +22,13 @@ namespace DAL.Repositories
             return _context.Exercises.Find(id);
         }
 
+        public Exercise? GetExerciseWithFitnessTips(int id)
+        {
+            return _context.Exercises
+                .Include(e => e.FitnessTips)
+                .FirstOrDefault(e => e.Id == id);
+        }
+
         public Exercise Add(Exercise exercise)
         {
             // SQL Server dodjeljuje Id pri spremanju.

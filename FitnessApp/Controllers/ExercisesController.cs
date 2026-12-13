@@ -1,5 +1,6 @@
 ﻿using DAL.Models;
 using DAL.Repositories;
+using FitnessApp.DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FitnessApp.Controllers
@@ -16,20 +17,58 @@ namespace FitnessApp.Controllers
         }
 
         [HttpGet]
-        public ActionResult<List<Exercise>> GetAll()
+        public ActionResult<List<ExerciseDto>> GetAll()
         {
-            return Ok(_repository.GetAll());
+            var exercises = _repository.GetAll();
+
+            var exerciseDtos = exercises.Select(e => new ExerciseDto
+            {
+                Id = e.Id,
+                Name = e.Name,
+                MuscleGroup = e.MuscleGroup,
+                Description = e.Description
+            }).ToList();
+
+            return Ok(exerciseDtos);
         }
 
         [HttpGet("{id:int}")]
-        public ActionResult<Exercise> GetById(int id)
+        public ActionResult<ExerciseDto> GetById(int id)
         {
             var exercise = _repository.GetById(id);
 
             if (exercise is null)
                 return NotFound();
 
-            return Ok(exercise);
+            var exerciseDto = new ExerciseDto
+            {
+                Id = exercise.Id,
+                Name = exercise.Name,
+                MuscleGroup = exercise.MuscleGroup,
+                Description = exercise.Description
+            };
+
+            return Ok(exerciseDto);
+        }
+
+        [HttpGet("{id:int}/fitness-tips")]
+        public ActionResult<List<FitnessTipDto>> GetFitnessTipsByExerciseId(int id)
+        {
+            var exercise = _repository.GetExerciseWithFitnessTips(id);
+
+            if (exercise is null)
+                return NotFound();
+
+            var fitnessTips = exercise.FitnessTips
+                .Select(ft => new FitnessTipDto
+                {
+                    Id = ft.Id,
+                    Title = ft.Title,
+                    Content = ft.Content
+                })
+                .ToList();
+
+            return Ok(fitnessTips);
         }
 
         [HttpPost]

@@ -45,6 +45,48 @@ namespace DAL.Migrations
 
                     b.ToTable("Exercises");
                 });
+
+            modelBuilder.Entity("DAL.Models.FitnessTip", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ExerciseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExerciseId");
+
+                    b.ToTable("FitnessTips");
+                });
+
+            modelBuilder.Entity("DAL.Models.FitnessTip", b =>
+                {
+                    b.HasOne("DAL.Models.Exercise", "Exercise")
+                        .WithMany("FitnessTips")
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Exercise");
+                });
+
+            modelBuilder.Entity("DAL.Models.Exercise", b =>
+                {
+                    b.Navigation("FitnessTips");
+                });
 #pragma warning restore 612, 618
         }
     }

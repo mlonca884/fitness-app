@@ -33,7 +33,12 @@ namespace DAL.Repositories
         public Exercise? GetById(int id)
         {
             return _exercises.FirstOrDefault(exercise => exercise.Id == id);
-        }       
+        }
+
+        public Exercise? GetExerciseWithFitnessTips(int id)
+        {
+            return GetById(id);
+        }
 
         public Exercise Add(Exercise exercise)
         {
