@@ -5,8 +5,15 @@ namespace DAL.Repositories
 {
     public class EfExerciseRepository : IExerciseRepository
     {
+
+        // DbContext preko kojeg repozitorij pristupa bazi podataka.
+        // readonly sprjecava naknadnu promjenu reference na kontekst,
+        // ali dopusta rad s podacima preko postojeceg konteksta.
         private readonly ExerciseManagerContext _context;
 
+
+        // Constructor Injection - DI container osigurava
+        // konfigurirani DbContext registriran u Program.cs.
         public EfExerciseRepository(ExerciseManagerContext context)
         {
             _context = context;
@@ -14,7 +21,9 @@ namespace DAL.Repositories
 
         public List<Exercise> GetAll()
         {
-            return _context.Exercises.AsNoTracking().OrderBy(exercise => exercise.Id).ToList();
+            return _context.Exercises
+                .OrderBy(exercise => exercise.Id)
+                .ToList();
         }
 
         public Exercise? GetById(int id)
@@ -24,6 +33,7 @@ namespace DAL.Repositories
 
         public Exercise? GetExerciseWithFitnessTips(int id)
         {
+            // Odmah uèitavamo povezane savjete uz vježbu, savjeti bi inace izostali jer EF Core po defaultu ne uèitava povezana navigacijska svojstva.
             return _context.Exercises
                 .Include(e => e.FitnessTips)
                 .FirstOrDefault(e => e.Id == id);
